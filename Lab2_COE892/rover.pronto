@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+service RoverService {
+  rpc GetMap (Empty) returns (MapResponse);
+
+  rpc GetCommandStream (RoverRequest) returns (stream CommandChunk);
+
+  rpc GetMineSerial (MineRequest) returns (MineResponse);
+
+  rpc SendMinePIN (PinRequest) returns (StatusResponse);
+
+  rpc NotifyCompletion (CompletionRequest) returns (StatusResponse);
+}
+
+message Empty {}
+
+message RoverRequest {
+  int32 rover_id = 1;
+}
+
+message MineRequest {
+  int32 x = 1;
+  int32 y = 2;
+}
+
+message CommandChunk {
+  string command = 1;
+}
+
+message PinRequest {
+  int32 rover_id = 1;
+  string serial = 2;
+  string pin = 3;
+}
+
+message CompletionRequest {
+  int32 rover_id = 1;
+  bool success = 2;
+  string reason = 3;
+}
+
+message MapResponse {
+  int32 rows = 1;
+  int32 cols = 2;
+  repeated string grid = 3;
+}
+
+message MineResponse {
+  string serial = 1;
+}
+
+message StatusResponse {
+  string message = 1;
+}
+
+
+
